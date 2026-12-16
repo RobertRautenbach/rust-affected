@@ -68,4 +68,4 @@ outputs:
 
 runs:
   using: docker
-  image: 'docker://ghcr.io/robertrautenbach/rust-affected:v5.0.5@sha256:d152f688eb45e3e4f0edb60994745af32cc1c2b42c35b8a964efa716e78759f3'
+  image: 'docker://ghcr.io/robertrautenbach/rust-affected:v5.0.6@sha256:d2d567dd92f8f441a3e88adf5a0d1c14e0ba3a6b7f17919ac70876c783ace391'
