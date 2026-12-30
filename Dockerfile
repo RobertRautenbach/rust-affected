@@ -1,6 +1,6 @@
 # Base images are pinned by digest as well as tag: a tag can be moved to
 # different content. Dependabot updates the tag and the digest together.
-FROM --platform=$BUILDPLATFORM rust:1.100.1-slim-bookworm@sha256:e7e97f5b70b6b2ddad4aa07a235d2cf56863618ea254483aebf9e93fbac6f3bc AS chef
+FROM --platform=$BUILDPLATFORM rust:1.100.1-slim-bookworm@sha256:47145dcd375f5f2a29b245a79009b5a341c6001cf42e9bff5f5e5ab9f4abf16a AS chef
 RUN apt-get update && apt-get install -y --no-install-recommends \
       musl-tools \
       gcc-aarch64-linux-gnu \
@@ -44,7 +44,7 @@ RUN TARGET="$(cat /rust-target)" && \
 # fetches git dependencies by spawning the git CLI (the smoke test covers that
 # configuration). This RUN executes on the target platform, so the release
 # build needs QEMU for the arm64 image.
-FROM rust:1.100.1-alpine3.23@sha256:b9b9d6f45c5f82e9e4fa064028381e9fda9092f38dd880f90d5471355b4711ee AS runtime
+FROM rust:1.100.1-alpine3.23@sha256:3157e5819a3f58357087727fe303b55d8a135258d965fc99ad6060f33dd870c3 AS runtime
 RUN set -eux; \
     apk add --no-cache git libgcc; \
     apk del --no-cache gcc musl-dev; \
